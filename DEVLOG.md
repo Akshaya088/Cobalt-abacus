@@ -1,0 +1,1 @@
+- **Milestone 2**: feat(core): initialize main simulation loop and fixed-timestep physics engine
