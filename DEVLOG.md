@@ -14,3 +14,4 @@
 - **Milestone 15**: feat(ui): build HUD overlay for live numeric readout, timer, and rod labels
 - **Milestone 16**: refactor(physics): optimize multi-bead chain collision solver to prevent tunneling
 - **Milestone 17**: fix(input): clamp bead drag bounds within frame rails during fast flicks
+- **Milestone 18**: fix(logic): resolve race condition in place-value sum during mid-air bead bounces
