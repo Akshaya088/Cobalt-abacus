@@ -1,0 +1,1 @@
+Audio is generated locally by js/audio.js with the Web Audio API. The ambient music and gameplay cues are original synthesized sounds, so no external or copyrighted audio assets are required. This folder is reserved for optional future authored sound files.

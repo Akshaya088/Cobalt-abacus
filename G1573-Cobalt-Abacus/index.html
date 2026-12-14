@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111d">
+  <meta name="description" content="Descend into the cobalt mine and balance the abacus in this atmospheric strategy puzzle.">
+  <title>G1573: Cobalt Abacus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+    <span class="loading-mark" id="loading-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <strong id="loading-title">COBALT ABACUS</strong>
+    <small id="loading-message">PREPARING THE MINE...</small>
+    <div class="loading-error" id="loading-error" role="alert" hidden>
+      <p>An essential game file could not be loaded. Check the project files, then reload.</p>
+      <a class="button loading-reload" href="./">RELOAD GAME <span aria-hidden="true">↻</span></a>
+    </div>
+  </div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-action="home" aria-label="Cobalt Abacus home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>G1573 <i> / </i> COBALT ABACUS</span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span> MINE NETWORK <span class="topbar-divider">·</span> SECTOR 07</div>
+    </header>
+
+    <section class="screen active" id="home-screen" aria-labelledby="home-title">
+      <div class="home-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE DEPTHS ARE CALLING <span class="eyebrow-line"></span></p>
+        <h1 id="home-title">G1573:<br><span>COBALT</span><br>ABACUS</h1>
+        <p class="home-subtitle">MASTER THE POWER OF COBALT</p>
+        <p class="home-intro">Descend into the mine. Find the perfect balance.</p>
+        <div class="home-actions">
+          <button class="button button-primary menu-play" data-action="play">PLAY GAME <span aria-hidden="true">↗</span></button>
+          <div class="secondary-actions">
+            <button class="menu-button" data-action="how-to-play"><span>01</span> HOW TO PLAY <b aria-hidden="true">↗</b></button>
+            <button class="menu-button" data-action="level-select"><span>02</span> LEVEL SELECTION <b aria-hidden="true">↗</b></button>
+            <button class="menu-button" data-action="achievements"><span>03</span> ACHIEVEMENTS <b aria-hidden="true">↗</b></button>
+            <button class="menu-button" data-action="statistics"><span>04</span> STATISTICS <b aria-hidden="true">↗</b></button>
+            <button class="menu-button" data-action="settings"><span>05</span> SETTINGS <b aria-hidden="true">↗</b></button>
+            <button class="menu-button" id="sound-menu-button" data-action="sound-toggle" aria-pressed="true"><span>06</span> <span class="menu-label">SOUND ON</span> <b aria-hidden="true">◖))</b></button>
+            <button class="menu-button" data-action="continue"><span>07</span> CONTINUE <b aria-hidden="true">↗</b></button>
+            <button class="menu-button" data-action="replay-tutorial"><span>08</span> REPLAY TUTORIAL <b aria-hidden="true">↗</b></button>
+          </div>
+        </div>
+      </div>
+      <div class="mine-art home-mine-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-tunnel tunnel-left"><i></i></div><div class="art-tunnel tunnel-right"><i></i></div>
+        <div class="art-glow"></div>
+        <div class="crystal crystal-large"><i></i></div>
+        <div class="crystal crystal-mid"><i></i></div>
+        <div class="crystal crystal-small"><i></i></div>
+        <div class="crystal crystal-tiny tiny-left"><i></i></div><div class="crystal crystal-tiny tiny-right"><i></i></div>
+        <div class="mine-rig rig-left"><i class="rig-lamp"></i><b></b></div>
+        <div class="mine-rig rig-right"><i class="rig-lamp"></i><b></b></div>
+        <div class="mine-platform"></div>
+        <div class="art-rock rock-one"></div><div class="art-rock rock-two"></div>
+        <div class="home-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="mine-metal metal-one"></div><div class="mine-metal metal-two"></div>
+        <div class="art-caption"><span>FIELD NOTES&nbsp; 01—05</span><span>COBALT VEIN / 820M</span></div>
+        <span class="art-coordinate">64° 08' N<br>17° 31' W</span>
+      </div>
+      <div class="home-footer"><span>FIVE LEVELS. ONE PERFECT BALANCE.</span><span>EST. BELOW THE SURFACE <b>✳</b></span></div>
+    </section>
+
+    <div class="notification-toast" id="notification-toast" role="status" aria-live="polite" hidden>
+      <span class="notification-toast-icon" id="notification-toast-icon" aria-hidden="true"></span>
+      <span class="notification-toast-copy"><strong id="notification-toast-title"></strong><small id="notification-toast-message"></small></span>
+    </div>
+
+    <section class="screen content-screen guide-screen" id="how-screen" aria-labelledby="how-title" hidden>
+      <div class="content-panel guide-panel">
+        <header class="guide-intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> FIELD GUIDE / THE FIRST DESCENT <span class="eyebrow-line"></span></p>
+          <h2 id="how-title">WELCOME TO<br><span>COBALT ABACUS!</span></h2>
+          <p class="guide-mission">Your mission is to balance the abacus column sums using manually controlled cobalt beads.</p>
+          <p class="guide-budget">Complete each level before your move budget runs out.</p>
+        </header>
+
+        <section class="guide-section" aria-labelledby="steps-title">
+          <div class="guide-section-heading"><span>01 / FIELD PROCEDURE</span><h3 id="steps-title">Eight steps to balance</h3></div>
+          <ol class="guide-steps">
+            <li class="guide-step"><span class="step-icon" aria-hidden="true">◎</span><div><span class="step-label">STEP 1</span><h4>SELECT A BEAD</h4><p>Click or tap a bead to select it, or drag it along its rail to move.</p></div></li>
+            <li class="guide-step"><span class="step-icon" aria-hidden="true">←</span><div><span class="step-label">STEP 2</span><h4>MOVE LEFT</h4><p>Use LEFT to slide the selected bead left along its rail.</p></div></li>
+            <li class="guide-step"><span class="step-icon" aria-hidden="true">→</span><div><span class="step-label">STEP 3</span><h4>MOVE RIGHT</h4><p>Use RIGHT to slide the selected bead right along its rail.</p></div></li>
+            <li class="guide-step"><span class="step-icon" aria-hidden="true">✦</span><div><span class="step-label">STEP 4</span><h4>PUSH</h4><p>Press PUSH to slide the selected bead to its next valid position.</p></div></li>
+            <li class="guide-step"><span class="step-icon" aria-hidden="true">↑</span><div><span class="step-label">STEP 5</span><h4>MOVE FORWARD</h4><p>Use FORWARD to select the next bead row in this column.</p></div></li>
+            <li class="guide-step"><span class="step-icon" aria-hidden="true">↓</span><div><span class="step-label">STEP 6</span><h4>GO BACK</h4><p>Use BACK to select the previous bead row in this column.</p></div></li>
+            <li class="guide-step"><span class="step-icon" aria-hidden="true">✓</span><div><span class="step-label">STEP 7</span><h4>CHECK GOAL</h4><p>Compare the current column sums with the displayed target sums.</p></div></li>
+            <li class="guide-step"><span class="step-icon" aria-hidden="true">◆</span><div><span class="step-label">STEP 8</span><h4>COMPLETE THE LEVEL</h4><p>Match all target sums before the move budget expires.</p></div></li>
+          </ol>
+        </section>
+
+        <section class="guide-section" aria-labelledby="rules-title">
+          <div class="guide-section-heading"><span>02 / MINE RULES</span><h3 id="rules-title">Know the rules</h3></div>
+          <ul class="guide-rules">
+            <li>Move beads manually and match every column to its displayed target sum exactly, then use CHECK GOAL. Rest active beads to reduce an over-target column before adding more value.</li>
+            <li>Valid bead slides and PUSH actions use a move; row navigation does not.</li>
+            <li>An exact match can refund moves once per column each level; the refund respects the move cap.</li>
+            <li>HINT uses the current sums and bead values. The first clue per level is free; later clues show their score cost before confirmation and never spend a move.</li>
+            <li>Levels 3–5 warn before brief magnetic tremors pause bead controls; beads and sums stay unchanged.</li>
+            <li>Match all required columns to complete the level. The next level loads automatically after the success display.</li>
+            <li>Running out of moves before completing the objective results in a level failure.</li>
+          </ul>
+        </section>
+
+        <section class="guide-section" aria-labelledby="controls-title">
+          <div class="guide-section-heading"><span>03 / FIELD CONTROLS</span><h3 id="controls-title">Your control panel</h3></div>
+          <div class="control-guide-grid">
+            <article class="control-guide-card"><span aria-hidden="true">←</span><h4>LEFT</h4><p>Slide the bead left.</p></article>
+            <article class="control-guide-card"><span aria-hidden="true">→</span><h4>RIGHT</h4><p>Slide the bead right.</p></article>
+            <article class="control-guide-card"><span aria-hidden="true">✦</span><h4>PUSH</h4><p>Slide the selected bead.</p></article>
+            <article class="control-guide-card"><span aria-hidden="true">↑</span><h4>FORWARD</h4><p>Select the next row.</p></article>
+            <article class="control-guide-card"><span aria-hidden="true">↓</span><h4>BACK</h4><p>Select the previous row.</p></article>
+            <article class="control-guide-card"><span aria-hidden="true">✓</span><h4>CHECK GOAL</h4><p>Verify the target sums.</p></article>
+            <article class="control-guide-card"><span aria-hidden="true">✦</span><h4>HINT</h4><p>Get a contextual clue.</p></article>
+            <article class="control-guide-card"><span aria-hidden="true">↻</span><h4>RESTART</h4><p>Restart the current level.</p></article>
+            <article class="control-guide-card"><span aria-hidden="true">Ⅱ</span><h4>PAUSE</h4><p>Pause the game.</p></article>
+          </div>
+          <p class="control-keyboard-note">Keyboard: arrows move the bead and navigate rows · Q/E select beads · Space pushes · Enter checks the goal or resumes while paused.</p>
+        </section>
+
+        <section class="guide-section" aria-labelledby="levels-guide-title">
+          <div class="guide-section-heading"><span>04 / BELOW THE SURFACE</span><h3 id="levels-guide-title">Five levels. Deeper challenges.</h3></div>
+          <div class="level-guide-grid">
+            <article class="level-guide-card"><span>LEVEL 1</span><h4>COBALT TRAINING MINE</h4><p>Learn basic bead movement and simple sums.</p></article>
+            <article class="level-guide-card"><span>LEVEL 2</span><h4>CRYSTAL ABACUS</h4><p>Balance multiple abacus columns.</p></article>
+            <article class="level-guide-card"><span>LEVEL 3</span><h4>MAGNETIC MINE</h4><p>Handle magnetic ore disturbances.</p></article>
+            <article class="level-guide-card"><span>LEVEL 4</span><h4>DEEP-CORE CHALLENGE</h4><p>Solve challenging sums with limited moves.</p></article>
+            <article class="level-guide-card"><span>LEVEL 5</span><h4>MASTER COBALT</h4><p>Complete the ultimate cobalt abacus puzzle.</p></article>
+          </div>
+        </section>
+
+        <div class="guide-actions">
+          <button class="button guide-back-button" id="guide-back-home" data-action="home">← BACK TO HOME</button>
+          <button class="button guide-back-button guide-pause-back" id="guide-back-pause" data-action="back-to-pause" hidden>← BACK TO PAUSE</button>
+          <button class="button guide-back-button" id="guide-replay-tutorial" data-action="replay-tutorial">REPLAY TUTORIAL</button>
+          <button class="button button-primary guide-start-button" id="guide-start" data-action="play">START LEVEL 1 <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen content-screen" id="levels-screen" aria-labelledby="levels-title" hidden>
+      <div class="content-panel">
+        <p class="eyebrow"><span class="eyebrow-line"></span> MINE MAP / 05 SECTORS</p>
+        <h2 id="levels-title">Choose your<br><span>descent.</span></h2>
+        <p class="panel-lead">Five layers of cobalt. Each one asks for a little more focus.</p>
+        <div class="level-grid" id="level-list" aria-label="Available levels"></div>
+        <section class="progress-panel" aria-label="Expedition progress">
+          <div><span>HIGHEST UNLOCKED</span><strong id="progress-unlocked">LEVEL 1</strong></div>
+          <div><span>LEVELS COMPLETED</span><strong id="progress-completed">00 / 05</strong></div>
+          <div><span>TOTAL SCORE</span><strong id="progress-score">0000</strong></div>
+          <div><span>TOTAL MOVES</span><strong id="progress-moves">00</strong></div>
+          <div><span>BONUS MOVES</span><strong id="progress-bonus">00</strong></div>
+          <div><span>CURRENT LEVEL</span><strong id="progress-current">LEVEL 1</strong></div>
+        </section>
+        <div class="level-selection-actions">
+          <button class="button button-primary" data-action="continue">CONTINUE TO HIGHEST UNLOCKED <span aria-hidden="true">↗</span></button>
+          <button class="button reset-progress-button" data-action="reset-progress">RESET PROGRESS</button>
+        </div>
+        <p class="level-selection-feedback" id="level-selection-feedback" role="status" aria-live="polite"></p>
+      </div>
+      <button class="back-link" data-action="home">← BACK TO HOME</button>
+    </section>
+
+    <section class="screen content-screen statistics-screen" id="statistics-screen" aria-labelledby="statistics-title" hidden>
+      <div class="content-panel statistics-panel">
+        <p class="eyebrow"><span class="eyebrow-line"></span> EXPEDITION LOG / FIELD RECORD</p>
+        <h2 id="statistics-title">Your mine<br><span>record.</span></h2>
+        <p class="panel-lead">Scores, milestones, and discoveries across your expeditions.</p>
+        <div class="statistics-grid" aria-label="Player statistics">
+          <article class="statistics-card"><span>GAMES STARTED</span><strong id="stats-games-started">00</strong></article>
+          <article class="statistics-card"><span>LEVELS COMPLETED</span><strong id="stats-levels-completed">00</strong></article>
+          <article class="statistics-card"><span>HIGHEST UNLOCKED</span><strong id="stats-highest-level">LEVEL 1</strong></article>
+          <article class="statistics-card"><span>TOTAL SCORE</span><strong id="stats-total-score">0000</strong></article>
+          <article class="statistics-card"><span>BEST LEVEL SCORE</span><strong id="stats-best-level-score">0000</strong></article>
+          <article class="statistics-card"><span>TOTAL MOVES USED</span><strong id="stats-total-moves">00</strong></article>
+          <article class="statistics-card"><span>BONUS MOVES EARNED</span><strong id="stats-total-bonus">00</strong></article>
+          <article class="statistics-card"><span>EXACT COLUMN MATCHES</span><strong id="stats-exact-matches">00</strong></article>
+          <article class="statistics-card"><span>ACHIEVEMENTS</span><strong id="stats-achievements-count">0 / 8</strong></article>
+        </div>
+        <div class="statistics-progress">
+          <div class="statistics-progress-heading"><span>LEVEL PROGRESSION</span><strong id="stats-level-progress-label">0 / 5 SECTORS</strong></div>
+          <div class="progress-track" role="progressbar" aria-label="Level progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="stats-level-progress-fill"></span></div>
+          <div class="statistics-progress-heading"><span>ACHIEVEMENT COLLECTION</span><strong id="stats-achievement-progress-label">0 / 8 BADGES</strong></div>
+          <div class="progress-track" role="progressbar" aria-label="Achievement collection" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="stats-achievement-progress-fill"></span></div>
+        </div>
+        <section class="best-score-section" aria-labelledby="best-scores-title">
+          <header class="achievement-section-heading"><h3 id="best-scores-title">Best by sector</h3><span>PERSONAL RECORDS</span></header>
+          <div class="best-score-list" id="stats-best-levels"></div>
+        </section>
+        <section class="achievement-section" id="achievements-section" aria-labelledby="achievements-title" tabindex="-1">
+          <header class="achievement-section-heading"><h3 id="achievements-title">Achievements</h3><span>8 FIELD BADGES</span></header>
+          <div class="achievement-grid" id="achievement-list"></div>
+        </section>
+      </div>
+      <button class="back-link" data-action="home">← BACK TO HOME</button>
+    </section>
+
+    <section class="screen content-screen" id="settings-screen" aria-labelledby="settings-title" hidden>
+      <div class="content-panel settings-panel">
+        <p class="eyebrow"><span class="eyebrow-line"></span> FIELD EQUIPMENT / CONFIGURATION</p>
+        <h2 id="settings-title">Tune your<br><span>descent.</span></h2>
+        <div class="setting-row"><div><strong>Sound effects</strong><p>Distinct bead, mine, and interface cues</p></div><button class="toggle-button" id="sound-toggle" aria-pressed="true">SOUND ON</button></div>
+        <div class="setting-row"><div><strong>Mine music</strong><p>Original, softly looping electronic exploration music</p></div><button class="toggle-button" id="music-toggle" aria-pressed="true">MUSIC ON</button></div>
+        <div class="setting-row setting-volume-row"><div><label for="master-volume"><strong>Master volume</strong></label><p>Adjust music and sound effects together</p></div><div class="volume-control"><input id="master-volume" type="range" min="0" max="100" step="1" value="75" aria-label="Master volume"><output id="master-volume-value" for="master-volume" aria-live="polite">75%</output></div></div>
+        <div class="setting-row"><div><strong>Animation effects</strong><p>Crystal movement, title accents, and interface effects</p></div><button class="toggle-button" id="animation-toggle" aria-pressed="true">ANIMATION ON</button></div>
+        <button class="button button-primary settings-done" id="settings-return-home" data-action="home">SAVE &amp; RETURN <span aria-hidden="true">↗</span></button>
+        <button class="button settings-pause-back" id="settings-back-pause" data-action="back-to-pause" hidden>← BACK TO PAUSE</button>
+      </div>
+      <button class="back-link" id="settings-back-home" data-action="home">← BACK TO HOME</button>
+    </section>
+
+    <section class="screen game-screen" id="game-screen" aria-label="Cobalt Abacus gameplay" hidden>
+      <div class="game-topline"><button class="back-link inline-back" data-action="home">← EXIT TO SURFACE</button><span class="game-chapter" id="game-chapter">SECTOR 01 / 05</span><button class="icon-button" id="pause-button" aria-label="Pause game" title="Pause the current expedition.">Ⅱ</button></div>
+      <div class="game-heading">
+        <div class="game-identity">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ACTIVE EXPEDITION</p>
+          <h2 class="game-brand-title">COBALT ABACUS</h2>
+          <p class="game-level-line"><strong id="game-level-label">LEVEL 1</strong><span aria-hidden="true"> / </span><span id="game-level-title">Cobalt Training Mine</span></p>
+        </div>
+        <p class="objective-copy" id="game-objective"></p>
+      </div>
+      <div class="hud-strip">
+        <div class="hud-item"><span>TARGET SUM</span><strong id="hud-target">—</strong></div>
+        <div class="hud-item"><span>CURRENT SUM</span><strong id="hud-sum">—</strong></div>
+        <div class="hud-item"><span>STARTING MOVES</span><strong id="hud-starting-moves">—</strong></div>
+        <div class="hud-item hud-moves"><span>MOVES REMAINING</span><strong id="hud-moves">—</strong><small class="move-bonus" id="move-bonus" role="status" aria-live="polite" hidden></small></div>
+        <div class="hud-item"><span>BONUS MOVES EARNED</span><strong id="hud-bonus-moves">00</strong></div>
+        <div class="hud-item"><span>MOVES USED</span><strong id="hud-moves-used">—</strong></div>
+        <div class="hud-item"><span>TOTAL GAME SCORE</span><strong id="hud-score">0000</strong></div>
+        <div class="hud-item hud-status"><span>GAME STATUS</span><strong id="hud-status">READY</strong></div>
+      </div>
+      <div class="game-progress">
+        <div class="game-progress-heading"><span>COLUMN BALANCE</span><strong id="level-progress-label">0 / 0 MATCHED</strong></div>
+        <div class="game-progress-track" role="progressbar" aria-label="Matched column progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="level-progress-fill"></span>
+        </div>
+      </div>
+      <section class="scoreboard-panel" aria-label="Live expedition scoreboard">
+        <div class="scoreboard-heading">LIVE SCOREBOARD</div>
+        <div class="scoreboard-strip">
+          <div><span>LEVEL SCORE</span><strong id="scoreboard-level-score">0000</strong></div>
+          <div><span>TOTAL GAME SCORE</span><strong id="scoreboard-total-score">0000</strong></div>
+          <div><span>BEST LEVEL SCORE</span><strong id="scoreboard-level-best">0000</strong></div>
+          <div><span>TOTAL MOVES</span><strong id="scoreboard-total-moves">00</strong></div>
+          <div><span>BONUS MOVES</span><strong id="scoreboard-total-bonus">00</strong></div>
+          <div><span>LEVELS COMPLETED</span><strong id="scoreboard-levels-completed">0 / 5</strong></div>
+          <div><span>EXACT MATCHES</span><strong id="scoreboard-exact-matches">00</strong></div>
+        </div>
+      </section>
+      <section class="objective-panel" id="objective-panel" aria-label="Current level objective">
+        <div class="objective-panel-heading"><span id="objective-level-label">LEVEL 1 OBJECTIVE</span><strong id="objective-summary">Balance each column independently.</strong></div>
+        <div class="objective-columns" id="objective-columns" aria-live="polite"></div>
+      </section>
+      <div class="board-wrap">
+        <canvas id="game-canvas" tabindex="0" title="Select a bead, then use the on-screen controls or keyboard to move it." aria-label="Interactive multi-column abacus. Select a bead with a click or tap, drag or use LEFT and RIGHT to slide it, and use FORWARD and BACK to navigate rows."></canvas>
+        <div class="magnetic-alert" id="magnetic-alert" role="status" aria-live="polite" hidden>
+          <strong id="magnetic-alert-title"></strong>
+          <small id="magnetic-alert-detail"></small>
+        </div>
+        <div class="canvas-hint">TAP/DRAG · LEFT/RIGHT SLIDE · UP/DOWN ROW</div>
+      </div>
+      <div class="game-bottom" id="game-bottom">
+        <div class="control-groups" aria-label="Game controls">
+          <div class="control-group">
+            <span class="control-group-label">RAIL MOVEMENT</span>
+            <div class="move-controls" aria-label="Rail movement controls">
+              <button class="control-button" data-control="left" aria-label="Move selected bead left" title="Slide the selected bead left along its rail.">← <span>LEFT</span></button>
+              <button class="control-button" data-control="right" aria-label="Move selected bead right" title="Slide the selected bead right along its rail.">→ <span>RIGHT</span></button>
+              <button class="control-button control-push" data-control="push" aria-label="Push selected bead" title="Toggle the selected bead between active and resting positions.">✦ <span>PUSH</span></button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-group-label">ROW NAVIGATION</span>
+            <div class="row-controls" aria-label="Row navigation controls">
+              <button class="control-button" data-control="forward" aria-label="Navigate to next row" title="Select the next bead row in this column.">↑ <span>FORWARD</span></button>
+              <button class="control-button" data-control="back" aria-label="Navigate to previous row" title="Select the previous bead row in this column.">↓ <span>BACK</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="game-actions" id="game-actions" aria-label="Game actions"><button class="button button-check" data-control="check" title="Check whether every column matches its target.">CHECK GOAL <span aria-hidden="true">↗</span></button><button class="button button-quiet hint-button" id="hint-button" data-action="hint" aria-label="Request a hint" title="Get a clue based on the current board. Hints do not use moves.">✦ <span>HINT</span></button><button class="button button-quiet" data-control="restart" aria-label="Restart current level" title="Restart this level from its original bead positions.">↻ <span>RESTART</span></button><button class="button button-quiet" data-control="pause" aria-label="Pause or resume game" title="Pause or resume the expedition."><span data-pause-icon aria-hidden="true">Ⅱ</span> <span data-pause-label>PAUSE</span></button></div>
+      </div>
+      <aside class="controls-help" aria-label="Keyboard controls">
+        <strong>QUICK CONTROLS</strong>
+        <span>←/→ SLIDE</span><span>↑/↓ ROWS</span><span>Q/E SELECT</span><span>SPACE PUSH</span><span>ENTER CHECK/RESUME</span><span>R RESTART</span><span>ESC PAUSE/RESUME</span>
+        <span class="input-feedback" id="input-feedback" role="status" aria-live="polite" hidden></span>
+      </aside>
+      <div class="game-message" id="game-message" role="status" aria-live="polite"></div>
+      <div class="pause-overlay" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+        <div class="pause-menu-panel">
+          <p class="eyebrow"><span class="eyebrow-line"></span> EXPEDITION PAUSED</p>
+          <h2 id="pause-title">Take a breath.</h2>
+          <p class="pause-menu-copy">Your beads, score, move budget, and mine timer are held right here.</p>
+          <div class="pause-menu-actions">
+            <button class="button button-primary pause-resume" id="pause-resume-button" data-control="pause">RESUME <span aria-hidden="true">▶</span></button>
+            <button class="pause-menu-button" id="pause-restart-button" data-action="pause-restart">RESTART LEVEL <span aria-hidden="true">↻</span></button>
+            <button class="pause-menu-button" data-action="pause-how-to-play">HOW TO PLAY <span aria-hidden="true">?</span></button>
+            <button class="pause-menu-button" data-action="replay-tutorial">REPLAY TUTORIAL <span aria-hidden="true">✦</span></button>
+            <button class="pause-menu-button" data-action="pause-settings">SETTINGS <span aria-hidden="true">⚙</span></button>
+            <button class="pause-menu-button pause-home" data-action="home">HOME <span aria-hidden="true">⌂</span></button>
+          </div>
+        </div>
+        <div class="restart-confirmation" id="restart-confirmation" role="alertdialog" aria-modal="true" aria-labelledby="restart-confirm-title" hidden>
+          <p class="eyebrow">RESTART THIS SECTOR?</p>
+          <h3 id="restart-confirm-title">Reset the level?</h3>
+          <p>Bead positions, this level's move budget, and its bonus tracking will reset. Campaign progress stays intact.</p>
+          <div class="restart-confirm-actions">
+            <button class="button button-primary" id="confirm-restart-button" data-action="confirm-restart">RESTART LEVEL</button>
+            <button class="button restart-cancel" data-action="cancel-restart">CANCEL</button>
+          </div>
+        </div>
+      </div>
+      <div class="level-complete-overlay" id="level-complete-overlay" role="status" aria-live="polite" hidden>
+        <div class="level-complete-card">
+          <div class="completion-crystals" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
+          <p class="eyebrow" id="completion-level-label">LEVEL 1 / 5 COMPLETE</p>
+          <h2 id="completion-title">LEVEL COMPLETED!</h2>
+          <p class="completion-level-name" id="completion-level-name"></p>
+          <div class="completion-stats">
+            <div><span>EXPEDITION SCORE</span><strong id="completion-score">0000</strong></div>
+            <div><span>MOVES USED</span><strong id="completion-moves-used">00</strong></div>
+            <div><span>MOVES LEFT</span><strong id="completion-moves-remaining">00</strong></div>
+            <div><span>BONUS MOVES</span><strong id="completion-bonus-moves">00</strong></div>
+          </div>
+          <p class="completion-next" id="completion-next">NEXT SECTOR LOADING AUTOMATICALLY...</p>
+        </div>
+      </div>
+      <div class="game-over-overlay" id="game-over-overlay" role="alertdialog" aria-modal="true" aria-labelledby="game-over-title" hidden>
+        <div class="game-over-panel">
+          <p class="eyebrow">EXPEDITION ENDED</p>
+          <h2 id="game-over-title">OUT OF MOVES!</h2>
+          <p>The columns are still unbalanced. Regroup and try this level again.</p>
+          <div class="game-over-score">FINAL SCORE <strong id="game-over-score">0000</strong></div>
+          <button class="button button-primary" data-control="restart">RESTART LEVEL <span aria-hidden="true">↻</span></button>
+          <button class="button game-over-home" data-action="home">RETURN HOME</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen content-screen victory-screen" id="victory-screen" aria-labelledby="victory-title" hidden>
+      <div class="content-panel victory-panel">
+        <p class="eyebrow"><span class="eyebrow-line"></span> EXPEDITION COMPLETE / ALL 05 SECTORS</p>
+        <h2 id="victory-title">COBALT ABACUS<br><span>MASTER!</span></h2>
+        <p class="panel-lead">You brought balance to every layer of the cobalt mine. The core recognizes its master.</p>
+        <div class="victory-stats">
+          <div class="victory-stat"><span>TOTAL SCORE</span><strong id="final-score">0000</strong></div>
+          <div class="victory-stat"><span>TOTAL MOVES USED</span><strong id="final-moves-used">00</strong></div>
+          <div class="victory-stat"><span>TOTAL BONUS MOVES</span><strong id="final-bonus-moves">00</strong></div>
+        </div>
+        <div class="victory-actions">
+          <button class="button button-primary" data-action="play">PLAY AGAIN <span aria-hidden="true">↻</span></button>
+          <button class="button victory-home" data-action="home">RETURN HOME</button>
+        </div>
+      </div>
+      <button class="back-link" data-action="home">← BACK TO HOME</button>
+    </section>
+    <div class="tutorial-overlay" id="tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" hidden>
+      <section class="tutorial-panel">
+        <p class="eyebrow"><span class="eyebrow-line"></span> FIRST DESCENT / FIELD LESSON <span class="eyebrow-line"></span></p>
+        <div class="tutorial-progress"><span id="tutorial-step-count">STEP 1 / 10</span><span>NO MOVES WILL BE SPENT</span></div>
+        <h2 id="tutorial-title"></h2>
+        <p class="tutorial-description" id="tutorial-description"></p>
+        <div class="tutorial-actions">
+          <button class="tutorial-secondary" id="tutorial-back" data-action="tutorial-back">BACK</button>
+          <button class="button button-primary tutorial-next" id="tutorial-next" data-action="tutorial-next">NEXT <span aria-hidden="true">↗</span></button>
+        </div>
+        <button class="tutorial-skip" data-action="tutorial-skip">SKIP TUTORIAL</button>
+      </section>
+    </div>
+    <aside class="hint-panel" id="hint-panel" role="status" aria-live="polite" hidden>
+      <div class="hint-panel-copy">
+        <strong id="hint-panel-title">FIELD HINT</strong>
+        <p id="hint-panel-message"></p>
+        <small id="hint-panel-cost"></small>
+      </div>
+      <div class="hint-panel-actions">
+        <button class="hint-confirm" id="hint-confirm" data-action="hint-confirm" hidden>USE HINT</button>
+        <button class="hint-close" data-action="hint-close">CLOSE</button>
+      </div>
+    </aside>
+  </main>
+  <script>
+    (() => {
+      const showStartupError = () => {
+        if (document.body.dataset.appReady === "true") return;
+        const loadingScreen = document.getElementById("loading-screen");
+        if (!loadingScreen || loadingScreen.dataset.state === "error") return;
+        loadingScreen.dataset.state = "error";
+        document.getElementById("loading-mark").hidden = true;
+        document.getElementById("loading-title").textContent = "MINE SYSTEM OFFLINE";
+        document.getElementById("loading-message").hidden = true;
+        document.getElementById("loading-error").hidden = false;
+      };
+
+      window.addEventListener("error", event => {
+        if (event.target === window || event.target instanceof HTMLScriptElement
+          || event.target instanceof HTMLLinkElement) {
+          showStartupError();
+        }
+      }, true);
+      window.addEventListener("unhandledrejection", showStartupError);
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
