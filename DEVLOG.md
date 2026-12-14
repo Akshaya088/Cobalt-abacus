@@ -3,3 +3,4 @@
 - **Milestone 4**: feat(physics): implement gravity, rod friction, and bead-to-bead impulse collisions
 - **Milestone 5**: feat(logic): add heaven-bead (5x) and earth-bead (1x) positional value decoder
 - **Milestone 6**: feat(input): implement mouse/touch drag-and-flick mechanics for bead manipulation
+- **Milestone 7**: feat(snap): add magnetic detent snapping to lock beads cleanly against the beam
