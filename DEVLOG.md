@@ -6,3 +6,4 @@
 - **Milestone 7**: feat(snap): add magnetic detent snapping to lock beads cleanly against the beam
 - **Milestone 8**: feat(math): build real-time decimal and hexadecimal place-value evaluator
 - **Milestone 9**: feat(solver): implement step-by-step arithmetic solver for addition and subtraction
+- **Milestone 10**: feat(solver): add carry-over and borrow state animations for multi-rod operations
