@@ -9,3 +9,4 @@
 - **Milestone 10**: feat(solver): add carry-over and borrow state animations for multi-rod operations
 - **Milestone 11**: feat(modes): add sandbox, timed speed-drill, and target-value challenge modes
 - **Milestone 12**: feat(graphics): render brushed cobalt-alloy frame, brass rods, and beveled beads
+- **Milestone 13**: feat(vfx): add subtle metallic sheen highlights and active-rod glow indicators
