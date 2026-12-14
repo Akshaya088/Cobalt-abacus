@@ -5,3 +5,4 @@
 - **Milestone 6**: feat(input): implement mouse/touch drag-and-flick mechanics for bead manipulation
 - **Milestone 7**: feat(snap): add magnetic detent snapping to lock beads cleanly against the beam
 - **Milestone 8**: feat(math): build real-time decimal and hexadecimal place-value evaluator
+- **Milestone 9**: feat(solver): implement step-by-step arithmetic solver for addition and subtraction
