@@ -1,2 +1,3 @@
 - **Milestone 2**: feat(core): initialize main simulation loop and fixed-timestep physics engine
 - **Milestone 3**: feat(model): define abacus frame, vertical rods, and movable bead entities
+- **Milestone 4**: feat(physics): implement gravity, rod friction, and bead-to-bead impulse collisions
