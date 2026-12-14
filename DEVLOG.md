@@ -7,3 +7,4 @@
 - **Milestone 8**: feat(math): build real-time decimal and hexadecimal place-value evaluator
 - **Milestone 9**: feat(solver): implement step-by-step arithmetic solver for addition and subtraction
 - **Milestone 10**: feat(solver): add carry-over and borrow state animations for multi-rod operations
+- **Milestone 11**: feat(modes): add sandbox, timed speed-drill, and target-value challenge modes
